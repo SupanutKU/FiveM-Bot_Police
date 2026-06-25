@@ -1,0 +1,38 @@
+[
+  {
+    "plate": "AAA 000",
+    "reason": "test",
+    "officer_id": "933177300399304764",
+    "officer_tag": "blazehiungern",
+    "thread_id": "1517132123478298746",
+    "status": "RELEASED",
+    "created_at": "2026-06-18T11:41:25.624Z",
+    "released_by": "933177300399304764",
+    "released_tag": "blazehiungern",
+    "released_at": "2026-06-18T11:43:24.456Z"
+  },
+  {
+    "plate": "ABC 123",
+    "reason": "ss",
+    "officer_id": "933177300399304764",
+    "officer_tag": "blazehiungern",
+    "thread_id": "1517132850611097772",
+    "status": "RELEASED",
+    "created_at": "2026-06-18T11:44:18.951Z",
+    "released_by": "933177300399304764",
+    "released_tag": "blazehiungern",
+    "released_at": "2026-06-18T12:05:20.436Z"
+  },
+  {
+    "plate": "NLF 995",
+    "reason": "โปร",
+    "officer_id": "686137014638084106",
+    "officer_tag": "kingofmadisas",
+    "thread_id": "1517164943168901150",
+    "status": "RELEASED",
+    "created_at": "2026-06-18T13:51:50.713Z",
+    "released_by": "686137014638084106",
+    "released_tag": "kingofmadisas",
+    "released_at": "2026-06-18T13:52:25.510Z"
+  }
+]
