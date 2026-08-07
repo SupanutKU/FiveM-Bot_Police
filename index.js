@@ -519,14 +519,24 @@ if (i.isButton() && i.customId === 'confirm_submit') {
     caseTypeText = "งัดร้าน";
   }
 
-  const embed = new EmbedBuilder()
+  const createdAt = new Date();
+
+const embed = new EmbedBuilder()
   .setColor(0x2ecc71)
   .setTitle(caseTitle)
   .setDescription(
     `📂 ประเภทคดี\n${caseTypeText}\n\n` +
     `👮 คนลงคดี\n<@${newCase.officer}>\n\n` +
     `🛠 ผู้ช่วย\n${helpersText}\n\n` +
-    `🕒 เวลา\n${new Date().toLocaleString('th-TH')}`
+    `🕒 เวลา\n${createdAt.toLocaleString("th-TH", {
+      timeZone: "Asia/Bangkok",
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    })}`
   )
   .setImage(newCase.imageUrl)
   .addFields(
@@ -537,31 +547,35 @@ if (i.isButton() && i.customId === 'confirm_submit') {
     },
     {
       name: "Helper Discord IDs",
-      value: (newCase.helpers?.length
+      value: newCase.helpers?.length
         ? newCase.helpers.join(",")
-        : "-"),
+        : "-",
       inline: false
     }
   )
-  .setFooter({ text: 'Bot Police' });
+  .setTimestamp(createdAt)
+  .setFooter({ text: "Bot Police" });
 
-  const logChannel = await i.guild.channels.fetch(LOG_CHANNEL_ID);
-  const logMsg = await logChannel.send({ embeds: [embed] });
+const logChannel = await i.guild.channels.fetch(LOG_CHANNEL_ID);
+const logMsg = await logChannel.send({ embeds: [embed] });
 
-  newCase.logMessageId = logMsg.id;
-  cases.push(newCase);
-  saveCases(cases);
+newCase.logMessageId = logMsg.id;
+newCase.createdAt = createdAt.toISOString();
 
-  await i.editReply('✅ ส่งคดีเรียบร้อย');
-  await i.channel.send(
-    `📌 บันทึกคดีแล้ว\n🔗 https://discord.com/channels/${i.guild.id}/${LOG_CHANNEL_ID}/${logMsg.id}`
-  );
+cases.push(newCase);
+saveCases(cases);
 
-  caseRooms.delete(i.channel.id);
+await i.editReply("✅ ส่งคดีเรียบร้อย");
 
-  setTimeout(() => {
-    i.channel.delete().catch(() => {});
-  }, 3000);
+await i.channel.send(
+  `📌 บันทึกคดีแล้ว\n🔗 https://discord.com/channels/${i.guild.id}/${LOG_CHANNEL_ID}/${logMsg.id}`
+);
+
+caseRooms.delete(i.channel.id);
+
+setTimeout(() => {
+  i.channel.delete().catch(() => {});
+}, 3000);
 }
 
 /* ===== DELETE CASE CHANNEL ===== */
