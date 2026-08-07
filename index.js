@@ -520,16 +520,30 @@ if (i.isButton() && i.customId === 'confirm_submit') {
   }
 
   const embed = new EmbedBuilder()
-    .setColor(0x2ecc71)
-    .setTitle(caseTitle)
-    .setDescription(
-      `📂 ประเภทคดี\n${caseTypeText}\n\n` +
-      `👮 คนลงคดี\n<@${newCase.officer}>\n\n` +
-      `🛠 ผู้ช่วย\n${helpersText}\n\n` +
-      `🕒 เวลา\n${new Date().toLocaleString('th-TH')}`
-    )
-    .setImage(newCase.imageUrl)
-    .setFooter({ text: 'Bot Police' });
+  .setColor(0x2ecc71)
+  .setTitle(caseTitle)
+  .setDescription(
+    `📂 ประเภทคดี\n${caseTypeText}\n\n` +
+    `👮 คนลงคดี\n<@${newCase.officer}>\n\n` +
+    `🛠 ผู้ช่วย\n${helpersText}\n\n` +
+    `🕒 เวลา\n${new Date().toLocaleString('th-TH')}`
+  )
+  .setImage(newCase.imageUrl)
+  .addFields(
+    {
+      name: "Officer Discord ID",
+      value: newCase.officer,
+      inline: false
+    },
+    {
+      name: "Helper Discord IDs",
+      value: (newCase.helpers?.length
+        ? newCase.helpers.join(",")
+        : "-"),
+      inline: false
+    }
+  )
+  .setFooter({ text: 'Bot Police' });
 
   const logChannel = await i.guild.channels.fetch(LOG_CHANNEL_ID);
   const logMsg = await logChannel.send({ embeds: [embed] });
